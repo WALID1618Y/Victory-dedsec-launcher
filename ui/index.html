@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIctory Leonida Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+
+    <!-- LEFT PURE-BLACK ROCKSTAR SIDEBAR -->
+    <aside id="sidebar" class="sidebar" data-collapsed="false">
+      <div class="sidebar-top">
+        <!-- Golden Rockstar-inspired V★ Emblem -->
+        <button id="brandBtn" class="brand-badge" title="VIctory Leonida Launcher — Home">
+          <svg viewBox="0 0 44 44" class="brand-svg" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="42" rx="7" fill="#FCAF17" />
+            <rect x="2.5" y="2.5" width="39" height="39" rx="5.5" fill="none" stroke="#FFE08A" stroke-opacity="0.45" stroke-width="1" />
+            <!-- Bold stylized V + Rockstar-style 5-point star -->
+            <path d="M8.5 11.5 H16.2 L20.4 25.4 L24.9 11.5 H31.8 L23.4 33.5 H16.7 Z" fill="#0B0B0D" />
+            <polygon points="31.5,20.5 33.0,24.8 37.5,24.8 33.9,27.5 35.3,31.8 31.5,29.1 27.7,31.8 29.1,27.5 25.5,24.8 30.0,24.8" fill="#0B0B0D" />
+          </svg>
+        </button>
+
+        <!-- Now available -->
+        <div class="sidebar-section">
+          <div class="sidebar-heading">Now available</div>
+          <button class="lib-item" data-profile="rt" data-active="false">
+            <span class="lib-thumb lib-thumb-rt">
+              <img src="assets/intro-banner.jpg" alt="" />
+            </span>
+            <span class="lib-text">Grand Theft Auto VI: Ray Tracing</span>
+          </button>
+        </div>
+
+        <!-- My library -->
+        <div class="sidebar-section">
+          <div class="sidebar-heading">My library</div>
+          <button class="lib-item" data-profile="maxfps" data-active="true">
+            <span class="lib-thumb lib-thumb-logo">
+              <img src="assets/GTA-VI-ICON.webp" alt="" />
+            </span>
+            <span class="lib-text">Grand Theft Auto VI</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Divider + Chevron + Sidebar Collapse Toggle (Exact Rockstar Prototype) -->
+      <div class="sidebar-bottom">
+        <div class="sidebar-scroll-hint" aria-hidden="true">
+          <svg viewBox="0 0 16 10" width="14" height="9">
+            <path d="M1.5 1.5 L8 8 L14.5 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="sidebar-footer-bar">
+          <button id="collapseSidebarBtn" class="collapse-btn" title="Collapse / Expand Library">
+            <svg viewBox="0 0 22 18" width="20" height="16" aria-hidden="true">
+              <rect x="1" y="1" width="20" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <line x1="7" y1="1.5" x2="7" y2="16.5" stroke="currentColor" stroke-width="1.4" />
+              <path class="collapse-arrow" d="M15 5.5 L11 9 L15 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT FULL-BLEED STAGE -->
+    <main class="stage">
+      <!-- Full-bleed 4K Vice City / Jason & Lucia Artwork -->
+      <div class="stage-bg" aria-hidden="true">
+        <img id="heroBgImg" src="assets/game-background.jpg" alt="" class="stage-bg-img" />
+        <div class="stage-scrim-top"></div>
+        <div class="stage-scrim-left"></div>
+        <div class="stage-scrim-bottom"></div>
+      </div>
+
+      <!-- TOP TRANSPARENT DRAGGABLE HEADER + WINDOW CONTROLS + NAV -->
+      <header id="titlebar" class="topbar">
+        <!-- Native frameless window controls (top-right, exact Rockstar layout) -->
+        <div class="win-controls">
+          <button id="winMinBtn" class="win-btn" title="Minimize">
+            <svg viewBox="0 0 12 12" width="11" height="11"><line x1="1" y1="6" x2="11" y2="6" stroke="currentColor" stroke-width="1.4" /></svg>
+          </button>
+          <button id="winMaxBtn" class="win-btn" title="Maximize">
+            <svg id="winMaxIcon" viewBox="0 0 12 12" width="11" height="11"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.35" /></svg>
+          </button>
+          <button id="winCloseBtn" class="win-btn win-btn-close" title="Close">
+            <svg viewBox="0 0 12 12" width="11" height="11">
+              <line x1="2" y1="2" x2="10" y2="10" stroke="currentColor" stroke-width="1.45" />
+              <line x1="10" y1="2" x2="2" y2="10" stroke="currentColor" stroke-width="1.45" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Rockstar-style Top Navigation Bar -->
+        <div class="topbar-nav-row">
+          <nav class="top-nav" id="topNav">
+            <button class="top-tab" data-view="games" data-active="true">GAMES</button>
+            <button class="top-tab" data-view="benchmarks" data-active="false">BENCHMARKS</button>
+            <button class="top-tab" data-view="settings" data-active="false">SETTINGS</button>
+          </nav>
+
+          <button id="avatarBtn" class="avatar-btn" title="Hardware & Engine Profile">
+            <span class="avatar-img"></span>
+            <span class="avatar-dot"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- HARDWARE PROFILE POPOVER (Anchored to Avatar) -->
+      <div id="profilePopover" class="profile-popover hidden">
+        <div class="pop-header">
+          <div class="pop-title">LEONIDA WORKSTATION</div>
+          <span id="popStatusBadge" class="pop-badge">READY</span>
+        </div>
+        <div class="pop-grid">
+          <div class="pop-row"><span>GPU</span><strong id="popGpu">NVIDIA GeForce RTX 3050</strong></div>
+          <div class="pop-row"><span>VRAM / RAM</span><strong id="popMem">6 GB · 16 GB RAM</strong></div>
+          <div class="pop-row"><span>NVIDIA DLSS</span><strong id="popDlss" class="ok">Installed</strong></div>
+          <div class="pop-row"><span>AMD FSR 3 FG</span><strong id="popFsr" class="ok">Installed</strong></div>
+          <div class="pop-row"><span>Shader Cache</span><strong id="popCache" class="cyan">3,508 Warmed</strong></div>
+          <div class="pop-row"><span>In-Game F1</span><strong id="popF1" class="gold">Replaced by Launcher</strong></div>
+        </div>
+        <div class="pop-actions">
+          <button class="pop-action-btn" data-folder="photos">Open Photos Folder</button>
+          <button class="pop-action-btn" data-folder="logs">Open Logs Folder</button>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           VIEW 1: GAMES (EXACT ROCKSTAR LAUNCHER HERO PROTOTYPE)
+      ========================================================== -->
+      <section id="view-games" class="view view-games active">
+        <div class="hero-stage">
+
+          <!-- Left Column: GTA VI Logo + Classic Rockstar Beveled PLAY Button -->
+          <div class="hero-left">
+            <img src="assets/GTA-VI-ICON.webp" alt="Grand Theft Auto VI" class="hero-logo" />
+
+            <button id="playBtn" class="rockstar-play-btn">
+              <span id="playBtnText">PLAY</span>
+            </button>
+
+            <div class="hero-meta-pill">
+              <span class="meta-dot"></span>
+              <span id="heroProfileName">RTX 3050 Max FPS</span>
+              <span class="meta-sep">•</span>
+              <span id="heroCacheStatus">3,508 Shaders Ready</span>
+            </div>
+
+            <!-- Live Launch / Shader Warm Progress Card -->
+            <div id="playFeedback" class="play-feedback hidden">
+              <div class="play-feedback-row">
+                <span id="playFeedbackText">Checking shader cache...</span>
+                <span id="playFeedbackPct" class="mono">0%</span>
+              </div>
+              <div class="play-progress-track">
+                <div id="playProgressBar" class="play-progress-fill"></div>
+              </div>
+              <div class="play-feedback-foot">
+                <span id="playFeedbackDetail" class="play-detail mono"></span>
+                <button id="cancelLaunchBtn" class="play-cancel-btn hidden" type="button">Cancel</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Iconic Black-Framed Rockstar Showcase Card -->
+          <div class="showcase-card">
+            <div class="showcase-header">
+              <span id="showcaseTag" class="showcase-gold-title">W E L C O M E &nbsp; T O &nbsp; L E O N I D A</span>
+            </div>
+
+            <div class="showcase-media">
+              <img id="showcaseImg" src="assets/showcase/artwork-01.jpg" alt="Grand Theft Auto VI Official Artwork" class="showcase-img" />
+
+              <!-- Slide 3 Live Telemetry Overlay (shown only on telemetry slide) -->
+              <div id="showcaseTelemetry" class="showcase-telemetry hidden">
+                <div class="st-eyebrow">LATEST VERIFIED PLAYTEST</div>
+                <div class="st-title" id="stRunTitle">Run 181443 · Step 1+2 Active</div>
+                <div class="st-stats">
+                  <div class="st-stat">
+                    <span class="st-label">MEDIUM p50</span>
+                    <span class="st-val" id="stMedFps">87.4 ms</span>
+                    <span class="st-sub" id="stMedSub">11.4 base / ~23 FG</span>
+                  </div>
+                  <div class="st-stat">
+                    <span class="st-label">VRAM PEAK</span>
+                    <span class="st-val cyan" id="stVram">4,827 MiB</span>
+                    <span class="st-sub">of 5,144 MiB budget</span>
+                  </div>
+                  <div class="st-stat">
+                    <span class="st-label">STABILITY</span>
+                    <span class="st-val ok" id="stErrors">0 Errors</span>
+                    <span class="st-sub" id="stFrames">1,788 world frames</span>
+                  </div>
+                </div>
+              </div>
+
+              <button id="slidePrev" class="carousel-arrow arrow-left" title="Previous">
+                <svg viewBox="0 0 12 20" width="11" height="18"><path d="M10 2 L2 10 L10 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+              <button id="slideNext" class="carousel-arrow arrow-right" title="Next">
+                <svg viewBox="0 0 12 20" width="11" height="18"><path d="M2 2 L10 10 L2 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </div>
+
+            <div id="showcaseFooter" class="showcase-footer" title="Next artwork">
+              <span id="showcaseCaption" class="showcase-caption">Jason &amp; Lucia · Vice City Sunset Key Art</span>
+              <div id="showcaseDots" class="showcase-dots"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 2: BENCHMARKS & LOGS (REAL PARSED CSV DATA)
+      ========================================================== -->
+      <section id="view-benchmarks" class="view view-overlay hidden">
+        <div class="overlay-container">
+          <div class="overlay-head">
+            <div>
+              <div class="eyebrow">AUTO-PARSED FROM %LOCALAPPDATA%\VICTORY\LOGS</div>
+              <h2 class="overlay-title">Playtest Benchmarks &amp; Telemetry</h2>
+            </div>
+            <div class="head-actions">
+              <button id="refreshBenchBtn" class="ghost-btn">Refresh Logs</button>
+              <button class="ghost-btn accent-btn" data-folder="logs">Open Logs Folder</button>
+            </div>
+          </div>
+
+          <div class="kpi-strip" id="benchKpis">
+            <div class="panel kpi-card">
+              <div class="kpi-label">BEST MEDIUM p50</div>
+              <div class="kpi-val ok" id="kpiMed">—</div>
+              <div class="kpi-sub" id="kpiMedSub">2k–8.5k draws</div>
+            </div>
+            <div class="panel kpi-card">
+              <div class="kpi-label">LATEST HEAVY p50</div>
+              <div class="kpi-val" id="kpiHeavy">—</div>
+              <div class="kpi-sub">&gt;= 8.5k downtown draws</div>
+            </div>
+            <div class="panel kpi-card">
+              <div class="kpi-label">LOCAL VRAM PEAK</div>
+              <div class="kpi-val cyan" id="kpiVram">—</div>
+              <div class="kpi-sub" id="kpiVramSub">Safe below DXGI budget</div>
+            </div>
+            <div class="panel kpi-card">
+              <div class="kpi-label">RUNTIME ERRORS</div>
+              <div class="kpi-val ok" id="kpiErr">0</div>
+              <div class="kpi-sub">SL_VRAM / TDR / Crashes</div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">RECENT PLAYTEST SESSIONS</div>
+            <div class="table-wrap">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th>Run ID</th>
+                    <th>Configuration</th>
+                    <th class="num">World Frames</th>
+                    <th class="num">Medium p50 (Base / 2× FG)</th>
+                    <th class="num">Heavy p50</th>
+                    <th class="num">VRAM Peak</th>
+                    <th class="num">Errors</th>
+                  </tr>
+                </thead>
+                <tbody id="benchRows">
+                  <tr><td colspan="7" class="empty-cell">Loading local playtest telemetry...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 4: SETTINGS (AUTHENTIC ROCKSTAR TWO-COLUMN SETTINGS)
+      ========================================================== -->
+      <section id="view-settings" class="view view-overlay hidden">
+        <div class="settings-shell">
+          <!-- Left Rockstar Settings Categories -->
+          <div class="settings-nav">
+            <div class="settings-nav-title">SETTINGS</div>
+            <button class="s-tab" data-stab="general" data-active="true">General</button>
+            <button class="s-tab" data-stab="graphics" data-active="false">Graphics &amp; Upscaling</button>
+            <button class="s-tab" data-stab="lighting" data-active="false">Lighting &amp; Visuals</button>
+            <button class="s-tab" data-stab="controls" data-active="false">Controls &amp; Keybinds</button>
+            <button class="s-tab" data-stab="saves" data-active="false">Saves &amp; SDKs</button>
+            <button class="s-tab" data-stab="overlay" data-active="false">In-Game Overlay (F1)</button>
+            <button class="s-tab" data-stab="advanced" data-active="false">Advanced</button>
+          </div>
+
+          <!-- Right Rockstar Settings Content Pane -->
+          <div class="settings-body">
+
+            <!-- Sub-tab: General -->
+            <div class="s-pane active" id="stab-general">
+              <h3 class="s-pane-title">General</h3>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Title Executable</div>
+                  <div id="setExePath" class="s-desc mono">Locate game_scarlett_master.exe</div>
+                </div>
+                <button class="ghost-btn" id="browseExeBtn" type="button">Locate .exe</button>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Display Mode &amp; Boot Splash</div>
+                  <div class="s-desc">Always starts Borderless Fullscreen (<code>VICTORY_FULLSCREEN=1</code>) showing <code>intro-banner.jpg</code> until first render.</div>
+                </div>
+                <span class="status-pill ok">Always Fullscreen</span>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">English Keyboard Layout</div>
+                  <div class="s-desc">Forces EN-US layout during gameplay so non-English IMEs don't steal hotkeys (<code>VICTORY_IME_ENGLISH</code>).</div>
+                </div>
+                <button class="toggle-switch" data-toggle="imeEnglish" data-on="true" type="button"><span></span></button>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Close Launcher on Game Start</div>
+                  <div class="s-desc">Frees 100% of launcher RAM &amp; WebView2 memory while GTA VI runs on 16 GB RAM.</div>
+                </div>
+                <button class="toggle-switch" data-toggle="autoClose" data-on="true" type="button"><span></span></button>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Shader Cache Preparation</div>
+                  <div class="s-desc">Quick-warms used pipelines before launch, or full-preloads every title shader ahead of time.</div>
+                </div>
+                <div class="head-actions">
+                  <button class="ghost-btn" id="warmNowBtn" type="button">Warm Used</button>
+                  <button class="ghost-btn" id="preloadAllBtn" type="button">Preload All</button>
+                  <button class="toggle-switch" data-toggle="autoWarm" data-on="true" type="button"><span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Graphics & Upscaling -->
+            <div class="s-pane hidden" id="stab-graphics">
+              <h3 class="s-pane-title">Graphics &amp; Upscaling</h3>
+              <div class="s-vram-mini">
+                <div class="s-vram-mini-head">
+                  <span>ESTIMATED LOCAL VRAM</span>
+                  <div class="head-actions">
+                    <strong id="setVramText" class="mono">4,680 / 5,144 MiB</strong>
+                    <span id="setVramPill" class="status-pill ok">Safe (91%)</span>
+                  </div>
+                </div>
+                <div class="vram-track vram-track-sm">
+                  <div id="sSegTex" class="v-seg v-tex"></div>
+                  <div id="sSegRt" class="v-seg v-rt"></div>
+                  <div id="sSegBuf" class="v-seg v-buf"></div>
+                </div>
+              </div>
+
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Console Hardware Profile</div>
+                  <div class="s-desc">Series S lowers internal render cost and fits 6 GB VRAM smoothly.</div>
+                </div>
+                <select id="optConsole" class="s-select">
+                  <option value="series-s" selected>Xbox Series S (Fastest)</option>
+                  <option value="series-x">Xbox Series X</option>
+                </select>
+              </div>
+              <div class="s-row" id="seriesSOutputRow">
+                <div class="s-info">
+                  <div class="s-label">
+                    Series S Display Output
+                    <span class="s-chip">+10 FPS Lever</span>
+                  </div>
+                  <div class="s-desc">720p cuts 2.25× pixels from DLSS output &amp; FSR 3 FrameGen (<code>VICTORY_OUTPUT</code>, scales fullscreen).</div>
+                </div>
+                <select id="optOutputRes" class="s-select">
+                  <option value="" selected>1920 × 1080 (Default Full HD)</option>
+                  <option value="1664x936">1664 × 936 (+4–6 FG FPS · Sharp)</option>
+                  <option value="1280x720">1280 × 720 (+8–12 FG FPS · Fastest)</option>
+                </select>
+              </div>
+              <div class="s-row" id="seriesXResRow">
+                <div class="s-info">
+                  <div class="s-label">Series X Picture Resolution</div>
+                  <div class="s-desc">Target output resolution when Xbox Series X profile is selected (<code>VICTORY_MENU_RES</code>).</div>
+                </div>
+                <select id="optXRes" class="s-select">
+                  <option value="1440" selected>2560 × 1440 (1440p)</option>
+                  <option value="1080to1440">1080p → 1440p</option>
+                  <option value="4k">3840 × 2160 (4K)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">NVIDIA DLSS Super Resolution</div>
+                  <div class="s-desc">Hardware Tensor Core upscaling (Ultra Performance = 1/3 scale, 640×360 → 1080p).</div>
+                </div>
+                <select id="optDlss" class="s-select">
+                  <option value="ultraperformance">Ultra Performance (1/3 · 640×360 → 1080p)</option>
+                  <option value="performance" selected>Performance (1/2 · 960×540 → 1080p)</option>
+                  <option value="balanced">Balanced (0.58× · 1113×626 → 1080p)</option>
+                  <option value="quality">Quality (2/3 · 1280×720 → 1080p)</option>
+                  <option value="dlaa">DLAA (Native 1.0×)</option>
+                  <option value="off">Off (Title TAAU 720p)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">DLSS Transformer Model Preset</div>
+                  <div class="s-desc">Select NVIDIA Streamline DLSS preset (`K`/`J` transformer or legacy `E`).</div>
+                </div>
+                <select id="optDlssPreset" class="s-select">
+                  <option value="" selected>Default (Streamline Auto)</option>
+                  <option value="k">Preset K (Transformer Latest)</option>
+                  <option value="j">Preset J (Transformer)</option>
+                  <option value="m">Preset M</option>
+                  <option value="l">Preset L</option>
+                  <option value="e">Preset E (CNN Legacy)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Frame Generation Multiplier</div>
+                  <div class="s-desc">Doubles or multiplies smooth visual FPS (`VICTORY_MENU_FRAMEGEN`).</div>
+                </div>
+                <select id="optFgMult" class="s-select">
+                  <option value="2" selected>2X Frame Generation</option>
+                  <option value="3">3X Multi-Frame (DLSS)</option>
+                  <option value="4">4X Multi-Frame (DLSS)</option>
+                  <option value="5">5X Multi-Frame (DLSS)</option>
+                  <option value="6">6X Multi-Frame (Max)</option>
+                  <option value="0">Off</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Frame Generation Backend</div>
+                  <div class="s-desc">AMD FSR 3 works on RTX 30-series; DLSS-G works natively on RTX 40/50 or with MFG Unlocker.</div>
+                </div>
+                <select id="optFgType" class="s-select">
+                  <option value="fsr" selected>AMD FSR 3 (RTX 20/30 Recommended)</option>
+                  <option value="auto">Auto (DLSS-G / FSR Fallback)</option>
+                  <option value="dlss">NVIDIA DLSS Frame Gen</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">MFG Unlocker Mod (RTX 20 / 30)</div>
+                  <div class="s-desc">Unlocks NVIDIA DLSS 2×/3×/4× Frame Gen on RTX 3050 (install 1-click in <strong>Saves &amp; SDKs</strong>; set Backend to DLSS).</div>
+                </div>
+                <button class="toggle-switch" data-toggle="mfgUnlocker" data-on="false" type="button"><span></span></button>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">World Texture Cap</div>
+                  <div class="s-desc">Caps streaming world textures while keeping HUD, UI, and fonts full resolution (<code>VICTORY_TEXTURE_MAX_DIM</code>).</div>
+                </div>
+                <select id="optTexDim" class="s-select">
+                  <option value="256">256 px (Ultra-FPS · Max GDDR6 Relief)</option>
+                  <option value="512" selected>512 px (RTX 3050 Safe · UI Full Res)</option>
+                  <option value="1024">1024 px (+550 MiB VRAM)</option>
+                  <option value="0">Native (+1,200 MiB · 8 GB+ GPUs)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Frame Rate Cap</div>
+                  <div class="s-desc">Uncapped recommended when using Frame Generation (`VICTORY_MENU_FPS`).</div>
+                </div>
+                <select id="optFps" class="s-select">
+                  <option value="1000" selected>Uncapped (Max FPS)</option>
+                  <option value="120">120 FPS</option>
+                  <option value="60">60 FPS</option>
+                  <option value="30">30 FPS (Console Pace)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Sub-tab: Lighting & Visuals -->
+            <div class="s-pane hidden" id="stab-lighting">
+              <div class="s-pane-head">
+                <h3 class="s-pane-title">Lighting &amp; Visual Quality</h3>
+                <span id="shaderWarmTag" class="warm-badge hidden">⚡ 1-Time Shader Warm Needed</span>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Light Estimate (Ambient Brightness)</div>
+                  <div class="s-desc">Controls indirect interior bounce strength (`VICTORY_AMBIENT`).</div>
+                </div>
+                <select id="optAmbient" class="s-select">
+                  <option value="0.8" selected>0.8 (Recommended · 0.14 Floor)</option>
+                  <option value="1">1.0 (Brighter Interiors)</option>
+                  <option value="0.5">0.5 (Moodier Shadows)</option>
+                  <option value="">Off</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Fog Cap (`VICTORY_AMBIENT_AIR`)</div>
+                  <div class="s-desc">Caps atmospheric &amp; volumetric fog boost so night/interiors stay clear.</div>
+                </div>
+                <select id="optAmbientAir" class="s-select">
+                  <option value="1.5" selected>1.5 (Balanced)</option>
+                  <option value="1">1.0 (Subtle)</option>
+                  <option value="2">2.0 (Strong)</option>
+                  <option value="">None (Uncapped)</option>
+                </select>
+              </div>
+              <div id="lightingRows"></div>
+            </div>
+
+            <!-- Sub-tab: Controls & Keybinds -->
+            <div class="s-pane hidden" id="stab-controls">
+              <h3 class="s-pane-title">Controls &amp; Key Bindings (bindings.ini)</h3>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Mouse &amp; Keyboard Mode</div>
+                  <div class="s-desc">Enables native mouse camera + keyboard input mapping (`VICTORY_MNK`).</div>
+                </div>
+                <button class="toggle-switch" data-toggle="mnk" data-on="true" type="button"><span></span></button>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Game Button Icons (`VICTORY_PROMPTS`)</div>
+                  <div class="s-desc">Override in-game HUD button prompts shown on screen.</div>
+                </div>
+                <select id="optPrompts" class="s-select">
+                  <option value="" selected>Match Input Mode</option>
+                  <option value="keys">Always Keyboard Icons</option>
+                  <option value="gamepad">Always Xbox Controller Icons</option>
+                </select>
+              </div>
+              <div id="controlsRows"></div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Mouse Sensitivity</div>
+                  <div class="s-desc">Stick deflection per cursor pixel (saved directly to <code>%LOCALAPPDATA%\victory\bindings.ini</code>).</div>
+                </div>
+                <div class="slider-wrap">
+                  <input id="sensRange" type="range" min="0.02" max="0.50" step="0.005" value="0.135" />
+                  <span id="sensReadout" class="mono">0.135</span>
+                </div>
+              </div>
+              <div class="bind-hint">Click any binding input to edit (comma-separated keys like <code>Enter, Shift</code> or <code>Mouse1</code>), then click <strong>Save Profile</strong>.</div>
+              <div id="bindTable" class="bind-table"></div>
+            </div>
+
+            <!-- Sub-tab: Saves & SDKs -->
+            <div class="s-pane hidden" id="stab-saves">
+              <h3 class="s-pane-title">Saves &amp; Upscaler SDKs</h3>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Save Backup Manager</div>
+                  <div class="s-desc">Export and restore zipped saves cleanly (preserves your game settings; auto-backs up before restore).</div>
+                </div>
+                <div class="head-actions">
+                  <button class="ghost-btn accent-btn" id="exportSaveBtn" type="button">Export Save ZIP</button>
+                  <button class="ghost-btn" data-folder="saves" type="button">Open Saves Folder</button>
+                </div>
+              </div>
+              <div id="saveBackupList" class="save-list"></div>
+              <div class="sdk-card" id="sdkCardDlss">
+                <div class="sdk-head">
+                  <div class="s-info">
+                    <div class="s-label">
+                      NVIDIA Streamline DLSS SDK
+                      <span class="s-chip" id="sdkDlssVer">v2.14.16</span>
+                    </div>
+                    <div class="s-desc"><code>nvidia-sdk\Streamline\bin\x64</code> · Super Resolution, Frame Gen &amp; Reflex</div>
+                  </div>
+                  <div class="sdk-actions">
+                    <span id="sdkDlssPill" class="status-pill ok">Installed</span>
+                    <button class="ghost-btn accent-btn" id="installDlssBtn" data-sdk="dlss" type="button">Update / Re-verify</button>
+                    <button class="ghost-btn" data-folder="dlss_sdk" type="button">Folder</button>
+                  </div>
+                </div>
+                <div class="sdk-prog hidden" id="sdkDlssProg">
+                  <div class="sdk-prog-top">
+                    <span id="sdkDlssProgMsg">Preparing download...</span>
+                    <span id="sdkDlssProgPct" class="mono">0%</span>
+                  </div>
+                  <div class="sdk-prog-track"><div class="sdk-prog-fill" id="sdkDlssProgBar"></div></div>
+                  <div class="sdk-prog-det" id="sdkDlssProgDet">Connecting to NVIDIA Streamline release...</div>
+                </div>
+              </div>
+              <div class="sdk-card" id="sdkCardFsr">
+                <div class="sdk-head">
+                  <div class="s-info">
+                    <div class="s-label">
+                      AMD FidelityFX FSR 3 FrameGen SDK
+                      <span class="s-chip" id="sdkFsrVer">v2.4.0</span>
+                    </div>
+                    <div class="s-desc"><code>amd-sdk\FidelityFX\bin</code> · 2× Frame Generation &amp; Loader DLLs</div>
+                  </div>
+                  <div class="sdk-actions">
+                    <span id="sdkFsrPill" class="status-pill ok">Installed</span>
+                    <button class="ghost-btn accent-btn" id="installFsrBtn" data-sdk="fsr" type="button">Update / Re-verify</button>
+                    <button class="ghost-btn" data-folder="fsr_sdk" type="button">Folder</button>
+                  </div>
+                </div>
+                <div class="sdk-prog hidden" id="sdkFsrProg">
+                  <div class="sdk-prog-top">
+                    <span id="sdkFsrProgMsg">Preparing download...</span>
+                    <span id="sdkFsrProgPct" class="mono">0%</span>
+                  </div>
+                  <div class="sdk-prog-track"><div class="sdk-prog-fill" id="sdkFsrProgBar"></div></div>
+                  <div class="sdk-prog-det" id="sdkFsrProgDet">Connecting to AMD GPUOpen release...</div>
+                </div>
+              </div>
+              <div class="sdk-card" id="sdkCardMfg">
+                <div class="sdk-head">
+                  <div class="s-info">
+                    <div class="s-label">
+                      MFG Unlocker Mod (RTX 20 / 30 · 3×/4× FG)
+                      <span class="s-chip" id="sdkMfgVer">v1.7.2</span>
+                    </div>
+                    <div class="s-desc"><code>%LOCALAPPDATA%\victory\mfg-unlocker\MFGUnlocker.dll</code> · Unlocks DLSS Multi-FrameGen on RTX 3050</div>
+                  </div>
+                  <div class="sdk-actions">
+                    <span id="sdkMfgPill" class="status-pill warn">Not Installed</span>
+                    <button class="ghost-btn accent-btn" id="installMfgBtn" data-sdk="mfg" type="button">Install SDK</button>
+                    <button class="ghost-btn" data-folder="mfg_sdk" type="button">Folder</button>
+                  </div>
+                </div>
+                <div class="sdk-prog hidden" id="sdkMfgProg">
+                  <div class="sdk-prog-top">
+                    <span id="sdkMfgProgMsg">Preparing download...</span>
+                    <span id="sdkMfgProgPct" class="mono">0%</span>
+                  </div>
+                  <div class="sdk-prog-track"><div class="sdk-prog-fill" id="sdkMfgProgBar"></div></div>
+                  <div class="sdk-prog-det" id="sdkMfgProgDet">Connecting to MFG-Unlocker GitHub release...</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sub-tab: In-Game Overlay (F1 Replacement) -->
+            <div class="s-pane hidden" id="stab-overlay">
+              <h3 class="s-pane-title">In-Game Overlay &amp; Boot Splash</h3>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Legacy F1 In-Game Menu</div>
+                  <div class="s-desc">Permanently replaced by VIctory Leonida Launcher (<code>VICTORY_F1_MENU=0</code>).</div>
+                </div>
+                <span class="status-pill ok">Replaced by Launcher</span>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Fullscreen Boot Splash (<code>intro-banner.jpg</code>)</div>
+                  <div class="s-desc">Replaces black screen while game initializes until the first visible game frame renders.</div>
+                </div>
+                <span class="status-pill cyan">Active</span>
+              </div>
+              <div id="overlayRows"></div>
+            </div>
+
+            <!-- Sub-tab: Advanced (Memory, Recording & Runtime Subsystems) -->
+            <div class="s-pane hidden" id="stab-advanced">
+              <div class="s-pane-head">
+                <h3 class="s-pane-title">Advanced Runtime Tuning</h3>
+                <button class="ghost-btn" data-folder="repo" type="button">Open Data Folder</button>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Thin Recording Threads</div>
+                  <div class="s-desc">Parallel command-list recording workers (<code>VICTORY_THIN_THREADS</code>).</div>
+                </div>
+                <select id="optThinThreads" class="s-select">
+                  <option value="4" selected>4 Workers (8-Core Sweet Spot)</option>
+                  <option value="6">6 Workers (12+ Core CPUs)</option>
+                  <option value="0">Disabled (Async Submit Fallback)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Async Copy Upload Queue</div>
+                  <div class="s-desc">Off saves ~5.4 ms CPU &amp; 32 MiB VRAM on PCIe 3.0 x8 cards (<code>VICTORY_UPLOAD_QUEUE</code>).</div>
+                </div>
+                <select id="optUpq" class="s-select">
+                  <option value="0" selected>Off (Best on RTX 3050)</option>
+                  <option value="4">Large Only (&gt;= 4 MiB Transfers)</option>
+                  <option value="1">All Transfers (PCIe 4.0+)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Relay Stage</div>
+                  <div class="s-desc">Command relay optimization stage for draw &amp; triangle throughput (<code>VICTORY_RELAY</code>).</div>
+                </div>
+                <select id="optRelay" class="s-select">
+                  <option value="2" selected>Stage 2 (Recommended)</option>
+                  <option value="1">Stage 1</option>
+                  <option value="0">Stage 0 (Off)</option>
+                </select>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Card Steps &amp; Indirect Batch</div>
+                  <div class="s-desc">Multi-step GPU card staging and indirect draw batching levels.</div>
+                </div>
+                <div class="dual-select">
+                  <select id="optCardSteps" class="s-select" title="Card Steps">
+                    <option value="2" selected>Card Steps: 2</option>
+                    <option value="1">Card Steps: 1</option>
+                    <option value="0">Card Steps: Off</option>
+                  </select>
+                  <select id="optIndirectBatch" class="s-select" title="Indirect Batch">
+                    <option value="2" selected>Indirect Batch: 2</option>
+                    <option value="1">Indirect Batch: 1</option>
+                    <option value="0">Indirect Batch: Off</option>
+                  </select>
+                </div>
+              </div>
+              <div class="s-row">
+                <div class="s-info">
+                  <div class="s-label">Card Compares Threshold</div>
+                  <div class="s-desc">Minimum copy size promoted to GPU card comparisons (<code>VICTORY_CARD_BUFFERS_MIN_KB</code>).</div>
+                </div>
+                <select id="optCardMinKb" class="s-select">
+                  <option value="512" selected>512 KB (RTX 3050 Optimal)</option>
+                  <option value="64">64 KB (Aggressive)</option>
+                  <option value="1024">1024 KB (Conservative)</option>
+                </select>
+              </div>
+              <div id="engineToggleGrid" class="toggle-grid"></div>
+              <details class="panel config-details">
+                <summary>Inspect Unified Launch Switches</summary>
+                <pre id="envPreview" class="env-pre"></pre>
+              </details>
+            </div>
+
+            <!-- Settings Footer Bar -->
+            <div class="settings-footer">
+              <span id="settingsFootNote" class="s-foot-note">Synced directly to victory-settings.txt &amp; bindings.ini</span>
+              <div class="head-actions">
+                <button id="resetSettingsBtn" class="ghost-btn" type="button">Reset to RTX 3050 Defaults</button>
+                <button id="saveSettingsBtn" class="save-gold-btn" type="button">Save Profile</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Toast Banner -->
+      <div id="toast" class="toast hidden"></div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
