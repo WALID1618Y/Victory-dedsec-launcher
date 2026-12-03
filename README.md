@@ -9,13 +9,14 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img alt="License: GPL-3.0-or-later" src="https://img.shields.io/badge/license-GPL--3.0--or--later-ff4fa8"></a>
   <img alt="Platform: Windows 10/11 x64" src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20x64-fcaf17">
-  <img alt="Built with Rust & WebView2" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20WebView2-ff4fa8">
-  <img alt="Packaging: Single-File Portable ~12 MB" src="https://img.shields.io/badge/packaging-Single--File%20EXE%20(~12%20MB)-38e8ff">
+  <img alt="Built with Rust & WebView2" src="https://img.shields.io/badge/built%20with-Rust%20%2B%20WebView2-38e8ff">
+  <img alt="Packaging: Single-File Portable ~12 MB" src="https://img.shields.io/badge/packaging-Single--File%20EXE%20(~12%20MB)-3ef2b2">
   <img alt="Unit Tests: 14 Passing" src="https://img.shields.io/badge/cargo%20test-14%20passed-3ef2b2">
 </p>
 
-> **No game files are included.** VIctory Leonida Launcher ships no copyrighted game binaries, downloads no game files, and is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, NVIDIA, or AMD. You must supply your own local copy of `game_scarlett_master.exe`.
+> **No game files are included.** VIctory Leonida Launcher ships no copyrighted game binaries, downloads no game files, and is not affiliated with or endorsed by Rockstar Games, Take-Two Interactive, NVIDIA, or AMD. You must supply your own local copy of `game_scarlett_master.exe`. See [LEGAL.md](LEGAL.md).
 
 ---
 
@@ -169,16 +170,30 @@ Output binary: `launcher\target\release\victory-launcher.exe` (distributed as `G
 
 ---
 
-## Legal Notice
+## Legal Notice & License
 
-VIctory Leonida Launcher is a utility frontend and runtime packager for user-supplied game files. It does **not** include, host, download, or distribute any game executable or copyrighted game assets. Any third-party SDKs (NVIDIA Streamline DLSS, AMD FidelityFX FSR 3) or mods (MFG Unlocker) installed via the launcher's downloader remain subject to their respective authors' licenses and are fetched directly from their official upstream releases with SHA-256 verification.
+VIctory Leonida Launcher is open-source software licensed under the **GNU General Public License v3.0 or later (GPL-3.0-or-later)** — see [LICENSE](LICENSE) and [LEGAL.md](LEGAL.md).
+
+### What you can and can't do with it
+
+- **You can fork, modify, and share it.** You may study, customize, and redistribute this launcher or its single-file build, provided any distributed version stays under **GPL-3.0-or-later**, includes its complete source code (including build scripts), preserves copyright and license notices, and clearly notes your changes.
+- **You cannot make it closed-source.** Because it packages and distributes the GPL-3.0 `victory.exe` binary inside `GTA6-Leonida-Launcher.exe`, proprietary/closed-source redistribution is prohibited by the GPL.
+- **No game files & no affiliation.** This utility requires your own locally supplied `game_scarlett_master.exe`. Third-party upscaler SDKs (NVIDIA Streamline DLSS, AMD FidelityFX FSR 3) and mods (`dashdogy/MFG-Unlocker`) are downloaded directly by you at runtime under their own licenses.
+
+For bug reports, pull requests, and fork guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
 ## Credits
 
-- **VIctory Compatibility Layer:** VIctory-NVIDIA / Marvisak and contributors
+- **VIctory Compatibility Layer:** VIctory-NVIDIA / Marvisak and contributors (GPL-3.0)
 - **Optional DLSS Frame Generation Unlocker:** [dashdogy/MFG-Unlocker](https://github.com/dashdogy/MFG-Unlocker) (`MIT`)
 - **Upscaling & Frame Generation Runtimes:** NVIDIA Streamline DLSS SDK & AMD FidelityFX SDK (downloaded by user)
 - **Promotional Artwork & Key Art:** Official *Grand Theft Auto VI* illustrations by Rockstar Games, used solely to identify the game
 - **Rust Crates:** `tao`, `wry`, `zlib-rs`, `serde`, `serde_json`, `windows-sys`
+
+---
+
+## License
+
+**GPL-3.0-or-later**. See [LICENSE](LICENSE) and [LEGAL.md](LEGAL.md). Third-party SDKs and components retain their respective licenses.
